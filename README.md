@@ -1,6 +1,3 @@
-# Nail Studio — система керування манікюрним салоном
-
-Навчальний масштабний проєкт для дисципліни **«Сучасні фреймворки вебпрограмування»**. Реалізований на **Laravel 12**, PHP 8.2+, MySQL та JWT.
 
 ## Реалізовані вимоги
 
@@ -85,20 +82,9 @@ php artisan appointments:remind
 php artisan schedule:list
 ```
 
-Для реального cron Laravel достатньо запускати `php artisan schedule:run` щохвилини. Для демонстрації викладачу можна вручну виконати `php artisan appointments:remind`.
+Для реального cron Laravel достатньо запускати `php artisan schedule:run` щохвилини. 
 
-## Сценарій демонстрації викладачу
-
-1. `php artisan migrate:status` — показати 14 міграцій.
-2. `php artisan route:list` — показати CRUD та JWT маршрути.
-3. Увійти як Admin — показати всі 14 вкладок, пошук, пагінацію, створення/редагування/видалення.
-4. Увійти як Client — створити онлайн-запис із вибором майстра та кількох послуг.
-5. Увійти як Master — знайти цей запис і змінити його статус.
-6. Показати `app/Services/FilterService.php` і `app/Services/AppointmentService.php`.
-7. `php artisan schedule:list` та `php artisan appointments:remind` — продемонструвати cron-операцію.
-8. JWT: виконати login через UI або curl та показати bearer token (сам токен не потрібно зберігати у звіті).
-
-## Корисні команди перевірки
+## Команди перевірки
 
 ```bash
 php artisan --version
@@ -108,7 +94,4 @@ php artisan schedule:list
 php artisan test
 ```
 
-> `.env` не входить у фінальний архів. Створюйте його з `.env.example`, щоб не передавати `APP_KEY` і `JWT_SECRET`.
 
-## Premium frontend update
-Головна сторінка оформлена як premium nail atelier: 18 послуг у 4 категоріях, ціни у гривнях, 3 майстри, акції, відгуки, FAQ, gallery, SPA та блок стандартів сервісу. Після оновлення seed-даних виконайте `php artisan migrate:fresh --seed`.
