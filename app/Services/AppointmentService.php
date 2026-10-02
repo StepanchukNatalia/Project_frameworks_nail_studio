@@ -1,0 +1,4 @@
+<?php
+namespace App\Services;
+use App\Models\{Appointment,Service}; use Illuminate\Support\Facades\DB; use RuntimeException;
+class AppointmentService { public function create(array $data): Appointment { return DB::transaction(function() use($data){ $ids=$data['service_ids']??[]; unset($data['service_ids']); $services=Service::whereIn('id',$ids)->where('is_active',true)->get(); if($services->isEmpty()) throw new RuntimeException('Оберіть хоча б одну активну послугу.'); if(Appointment::where('master_id',$data['master_id'])->where('appointment_at',$data['appointment_at'])->where('status','!=','cancelled')->exists()) throw new RuntimeException('Цей час уже зайнятий.'); $data['total_price']=$services->sum('price'); $a=Appointment::create($data); foreach($services as $s)$a->services()->attach($s->id,['price'=>$s->price,'duration_minutes'=>$s->duration_minutes]); return $a->load('services'); }); } }

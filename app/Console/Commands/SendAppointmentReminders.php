@@ -1,0 +1,4 @@
+<?php
+namespace App\Console\Commands;
+use Illuminate\Console\Command; use App\Models\{Appointment,Notification}; use Carbon\Carbon;
+class SendAppointmentReminders extends Command { protected $signature='appointments:remind'; protected $description='Створює нагадування про записи на наступний день'; public function handle(): int { $items=Appointment::with('client.user')->whereDate('appointment_at',Carbon::tomorrow())->whereIn('status',['pending','confirmed'])->get(); foreach($items as $a){$u=$a->client?->user;if($u) Notification::firstOrCreate(['user_id'=>$u->id,'type'=>'appointment_reminder','scheduled_at'=>$a->appointment_at],['title'=>'Нагадування про запис','message'=>'Завтра у вас запис у Nail Studio на '.$a->appointment_at]);} $this->info('Створено нагадувань: '.$items->count()); return self::SUCCESS;} }
