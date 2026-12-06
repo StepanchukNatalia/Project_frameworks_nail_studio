@@ -1,0 +1,1 @@
+{% extends 'base.html.twig' %}{% block body %}<section class="panel"><h2>Редагування</h2>{{ form_start(form) }}{{ form_widget(form) }}<button>Зберегти</button>{{ form_end(form) }}<a href="{{ path('admin_list',{kind:kind}) }}">Назад</a></section>{% endblock %}
